@@ -33,6 +33,7 @@ export function useSync() {
   const syncResult = ref(null);
   const isCancelling = ref(false);
   const syncProgress = ref({ ...INITIAL_PROGRESS });
+  const syncTables = ref([]);
 
   let unlisteners = [];
 
@@ -91,6 +92,7 @@ export function useSync() {
 
     const syncingProfile = activeProfile;
     const selectedTables = syncOptions.tables.map((t) => t.name);
+    syncTables.value = selectedTables;
 
     syncProgress.value = {
       ...INITIAL_PROGRESS,
@@ -264,6 +266,7 @@ export function useSync() {
     syncResult,
     isCancelling,
     syncProgress,
+    syncTables,
     setupEventListeners,
     cleanupEventListeners,
     startSync,

@@ -37,6 +37,16 @@
         >
           Info ({{ infoCount }})
         </button>
+        <button
+          v-if="selectedTable"
+          type="button"
+          class="terminal-table-chip"
+          title="Hapus filter tabel"
+          @click="$emit('clear-table-filter')"
+        >
+          <span>Tabel: {{ selectedTable }}</span>
+          <span>✕</span>
+        </button>
       </div>
 
       <div class="terminal-actions">
@@ -135,6 +145,7 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue';
 import { Search, Copy, Download, ArrowDown } from 'lucide-vue-next';
+import { extractTableName } from '../../../utils/formatters.js';
 
 const props = defineProps({
   logs: {
@@ -145,7 +156,13 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  selectedTable: {
+    type: String,
+    default: '',
+  },
 });
+
+defineEmits(['clear-table-filter']);
 
 const activeFilter = ref('all');
 const searchQuery = ref('');
@@ -164,6 +181,12 @@ const infoCount = computed(() => props.logs.filter((l) => l.type === 'info' || !
 
 const filteredLogs = computed(() => {
   let list = props.logs;
+  if (props.selectedTable) {
+    list = list.filter((l) => {
+      const tbl = l.table_name || extractTableName(l.message);
+      return tbl === props.selectedTable || l.message?.includes(`'${props.selectedTable}'`);
+    });
+  }
   if (activeFilter.value !== 'all') {
     list = list.filter((l) => (l.type || 'info') === activeFilter.value);
   }

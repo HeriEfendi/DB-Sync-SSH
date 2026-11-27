@@ -22,4 +22,5 @@
 @import "./history-log.css";
 @import "./diff-modal.css";
 @import "./sync-modal.css";
+@import "./sync-table-queue.css";
 @import "./sync-terminal.css";

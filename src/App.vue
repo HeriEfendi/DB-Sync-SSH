@@ -52,6 +52,7 @@
     <SyncProgressModal
       v-if="showSyncModal"
       :profile-name="activeProfile?.name || ''"
+      :tables="syncTables"
       :progress="syncProgress"
       :logs="syncLogs"
       :started-at="syncStartedAt"
@@ -127,6 +128,7 @@ const {
   syncResult,
   isCancelling,
   syncProgress,
+  syncTables,
   setupEventListeners,
   cleanupEventListeners,
   startSync,

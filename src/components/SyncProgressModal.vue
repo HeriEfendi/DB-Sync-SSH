@@ -1,6 +1,6 @@
 <template>
   <div class="modal-overlay" @click.self="$emit('minimize')">
-    <div class="modal-content">
+    <div class="modal-content sync-modal-content">
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="modal-title-group">
@@ -55,12 +55,26 @@
           :global-failure-count="globalFailureCount"
         />
 
-        <!-- Terminal Console Component -->
-        <SyncTerminalLog
-          ref="terminalLogRef"
-          :logs="logs"
-          :profile-name="profileName"
-        />
+        <!-- Table Progress List + Terminal Console -->
+        <div class="sync-workspace-grid">
+          <SyncTableQueue
+            :tables="tables"
+            :progress="progress"
+            :logs="logs"
+            :result="result"
+            :is-finished="isFinished"
+            :selected-table="selectedTable"
+            @select-table="toggleSelectedTable"
+          />
+
+          <SyncTerminalLog
+            ref="terminalLogRef"
+            :logs="logs"
+            :profile-name="profileName"
+            :selected-table="selectedTable"
+            @clear-table-filter="selectedTable = ''"
+          />
+        </div>
 
         <!-- Failures Accordion -->
         <div v-if="result?.failures?.length > 0" class="failures-summary-container">
@@ -112,10 +126,12 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { Minus, X, AlertTriangle, Square } from 'lucide-vue-next';
 import { formatDurationMs } from '../utils/formatters.js';
 import SyncLiveStats from './organisms/sync/SyncLiveStats.vue';
+import SyncTableQueue from './organisms/sync/SyncTableQueue.vue';
 import SyncTerminalLog from './organisms/sync/SyncTerminalLog.vue';
 
 const props = defineProps({
   profileName: { type: String, default: '' },
+  tables: { type: Array, default: () => [] },
   progress: { type: Object, required: true },
   logs: { type: Array, default: () => [] },
   startedAt: { type: Number, default: 0 },
@@ -127,7 +143,12 @@ const props = defineProps({
 const emit = defineEmits(['stop-sync', 'minimize', 'close']);
 
 const showFailures = ref(false);
+const selectedTable = ref('');
 const terminalLogRef = ref(null);
+
+function toggleSelectedTable(tableName) {
+  selectedTable.value = selectedTable.value === tableName ? '' : tableName;
+}
 const currentTime = ref(Date.now());
 let timer = null;
 

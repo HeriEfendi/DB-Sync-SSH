@@ -205,3 +205,22 @@
   color: var(--text-muted, #64748b);
   font-size: 0.625rem;
 }
+
+.sync-modal-content {
+  max-width: 1120px;
+}
+
+.sync-workspace-grid {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 0.75rem;
+  flex: 1 1 0%;
+  min-height: 220px;
+}
+
+@media (max-width: 768px) {
+  .sync-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 170px minmax(200px, 1fr);
+  }
+}
