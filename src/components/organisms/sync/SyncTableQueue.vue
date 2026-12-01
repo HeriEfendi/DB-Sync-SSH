@@ -169,8 +169,21 @@ const filterTabs = computed(() => [
   { key: 'done', label: 'Selesai', count: counts.value.done },
 ]);
 
+const STATUS_ORDER = {
+  failed: 0,
+  completed: 1,
+  skipped: 2,
+  cancelled: 3,
+  running: 4,
+  pending: 5,
+};
+
 const filteredItems = computed(() => {
-  if (activeFilter.value === 'all') return tableItems.value;
+  if (activeFilter.value === 'all') {
+    return [...tableItems.value].sort(
+      (a, b) => (STATUS_ORDER[a.status] ?? 5) - (STATUS_ORDER[b.status] ?? 5)
+    );
+  }
   if (activeFilter.value === 'done') {
     return tableItems.value.filter((i) => i.status === 'completed' || i.status === 'skipped');
   }
