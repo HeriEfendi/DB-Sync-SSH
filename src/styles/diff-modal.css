@@ -1,6 +1,6 @@
 /* Table Diff Modal Styles */
 .diff-modal-content {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-xl, 12px);
   width: 780px;
   max-width: 95vw;
@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, var(--border-color));
   overflow: hidden;
   animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -20,11 +20,11 @@
 
 .diff-modal-header {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--border-color));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f8fafc;
+  background: var(--bg-main);
 }
 
 .diff-modal-header .header-left {
@@ -34,39 +34,39 @@
 }
 
 .diff-modal-header .header-icon {
-  color: var(--primary-green, #0e7548);
+  color: var(--primary-green, var(--primary-green));
 }
 
 .diff-title {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .diff-subtitle {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin-top: 1px;
 }
 
 .btn-close {
   background: transparent;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm, 4px);
   width: 26px;
   height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 11px;
   transition: all 0.15s ease;
 }
 
 .btn-close:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
 .diff-loading-container {
@@ -79,12 +79,12 @@
 }
 
 .diff-loading-container .loading-icon {
-  color: var(--primary-green, #0e7548);
+  color: var(--primary-green, var(--primary-green));
 }
 
 .diff-loading-container .loading-text {
   font-size: 0.8125rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .diff-modal-body {
@@ -103,8 +103,8 @@
 }
 
 .metric-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md, 6px);
   padding: 0.5rem 0.75rem;
   display: flex;
@@ -114,41 +114,41 @@
 
 .metric-card .metric-label {
   font-size: 0.6875rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .metric-card .metric-val {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   font-family: var(--font-mono, monospace);
 }
 
 .metric-card.metric-diverged {
-  border-color: #fde68a;
-  background: #fffbeb;
+  border-color: var(--warning-amber-border);
+  background: var(--warning-amber-bg);
 }
 
 .metric-card.metric-diverged .metric-val {
-  color: #b45309;
+  color: var(--text-warning);
 }
 
 .metric-card.metric-new {
-  border-color: #bfdbfe;
-  background: #eff6ff;
+  border-color: var(--info-blue-border);
+  background: var(--info-blue-bg);
 }
 
 .metric-card.metric-new .metric-val {
-  color: #1d4ed8;
+  color: var(--text-info);
 }
 
 .metric-card.metric-insync {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
+  border-color: var(--success-green-border);
+  background: var(--success-green-bg);
 }
 
 .metric-card.metric-insync .metric-val {
-  color: #15803d;
+  color: var(--text-success);
 }
 
 .diff-toolbar {
@@ -160,7 +160,7 @@
 
 .diff-tabs {
   display: flex;
-  background: #f1f5f9;
+  background: var(--bg-subtle);
   padding: 2px;
   border-radius: var(--radius-md, 6px);
   gap: 2px;
@@ -171,7 +171,7 @@
   border: none;
   font-size: 0.75rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 0.3rem 0.625rem;
   border-radius: 4px;
   cursor: pointer;
@@ -179,22 +179,22 @@
 }
 
 .diff-tab:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
 .diff-tab.active {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-card);
+  color: var(--text-primary);
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-.diff-tab.tab-diverged { color: #d97706; }
-.diff-tab.tab-diverged.active { background: #b45309; color: #ffffff; }
+.diff-tab.tab-diverged { color: var(--warning-amber); }
+.diff-tab.tab-diverged.active { background: var(--warning-amber); color: var(--text-on-primary); }
 
-.diff-tab.tab-insync { color: #059669; }
-.diff-tab.tab-insync.active { background: #065f46; color: #ffffff; }
+.diff-tab.tab-insync { color: var(--success-green); }
+.diff-tab.tab-insync.active { background: var(--success-green); color: var(--text-on-primary); }
 
 .diff-search-box {
   position: relative;
@@ -206,7 +206,7 @@
 .diff-search-icon {
   position: absolute;
   left: 0.5rem;
-  color: #94a3b8;
+  color: var(--text-disabled);
   pointer-events: none;
 }
 
@@ -214,13 +214,13 @@
   width: 100%;
   font-size: 0.75rem;
   padding: 0.3rem 0.5rem 0.3rem 1.6rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-hover);
   border-radius: var(--radius-sm, 4px);
   outline: none;
 }
 
 .diff-search-input:focus {
-  border-color: var(--primary-green, #0e7548);
+  border-color: var(--primary-green, var(--primary-green));
 }
 
 .diff-search-clear {
@@ -228,7 +228,7 @@
   right: 0.35rem;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--text-disabled);
   cursor: pointer;
   font-size: 10px;
 }
@@ -236,7 +236,7 @@
 .diff-table-container {
   flex: 1;
   overflow-y: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md, 6px);
   max-height: 380px;
 }
@@ -250,7 +250,7 @@
 .diff-table thead {
   position: sticky;
   top: 0;
-  background: #f8fafc;
+  background: var(--bg-main);
   z-index: 10;
 }
 
@@ -258,23 +258,23 @@
   padding: 0.5rem 0.75rem;
   text-align: left;
   font-weight: 600;
-  color: #475569;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .diff-table td {
   padding: 0.45rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--bg-subtle);
 }
 
 .col-diff-name {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .col-diff-num {
   text-align: right;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .col-diff-diff {
@@ -282,9 +282,9 @@
   font-weight: 600;
 }
 
-.diff-plus { color: #d97706; }
-.diff-minus { color: #dc2626; }
-.diff-zero { color: #94a3b8; }
+.diff-plus { color: var(--warning-amber); }
+.diff-minus { color: var(--danger-red); }
+.diff-zero { color: var(--text-disabled); }
 
 .diff-badge {
   display: inline-block;
@@ -294,34 +294,34 @@
   border-radius: var(--radius-sm, 4px);
 }
 
-.badge-diverged { background: #fef3c7; color: #b45309; }
-.badge-insync { background: #dcfce7; color: #15803d; }
-.badge-new { background: #dbeafe; color: #1d4ed8; }
-.badge-local { background: #f1f5f9; color: #475569; }
+.badge-diverged { background: var(--warning-amber-bg); color: var(--text-warning); }
+.badge-insync { background: var(--success-green-bg); color: var(--text-success); }
+.badge-new { background: var(--info-blue-bg); color: var(--text-info); }
+.badge-local { background: var(--bg-subtle); color: var(--text-secondary); }
 
 .diff-empty-cell {
   text-align: center;
   padding: 2rem;
-  color: #94a3b8;
+  color: var(--text-disabled);
   font-style: italic;
 }
 
 .diff-modal-footer {
   padding: 0.875rem 1.25rem;
-  border-top: 1px solid var(--border-color, #e2e8f0);
+  border-top: 1px solid var(--border-color, var(--border-color));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f8fafc;
+  background: var(--bg-main);
 }
 
 .diverged-hint {
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .in-sync-hint {
-  color: #15803d;
+  color: var(--text-success);
   font-weight: 500;
 }
 
@@ -329,4 +329,20 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.col-diff-th-num { text-align: right; width: 110px; }
+.col-diff-th-diff { text-align: right; width: 100px; }
+.col-diff-th-status { text-align: center; width: 130px; }
+.col-diff-status { text-align: center; }
+
+@media (max-width: 640px) {
+  .diff-modal-content {
+    width: 98vw;
+    max-height: 92vh;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

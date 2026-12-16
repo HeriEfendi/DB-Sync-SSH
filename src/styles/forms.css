@@ -35,18 +35,18 @@
   width: 24px;
   height: 24px;
   border-radius: 4px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
   cursor: pointer;
-  color: #334155;
+  color: var(--text-secondary);
   transition: all 0.12s ease;
   flex-shrink: 0;
 }
 
 .back-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background-color: var(--bg-subtle);
+  border-color: var(--text-disabled);
+  color: var(--text-primary);
 }
 
 .form-section {
@@ -64,10 +64,10 @@
   gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-primary);
   margin-bottom: 0.875rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--bg-subtle);
 }
 
 .form-grid {
@@ -90,19 +90,29 @@
 .form-label {
   font-size: 0.75rem;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .form-input, .form-select {
   height: 28px;
   padding: 0 0.5rem;
   font-size: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-hover);
   border-radius: 4px;
   background-color: var(--bg-card);
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  cursor: pointer;
 }
 
 .form-input:focus, .form-select:focus {
@@ -139,5 +149,9 @@
 .footer-right {
   display: flex;
   gap: 0.5rem;
+}
+
+.form-group-spaced {
+  margin-top: 0.5rem;
 }
 

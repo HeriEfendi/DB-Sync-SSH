@@ -1,15 +1,13 @@
 /* Mini Floating Sync Widget Styles */
 .mini-floating-widget {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  width: 330px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: min(330px, calc(100vw - 2rem));
+  background: var(--bg-card);
   border-radius: var(--radius-xl, 12px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color, #e2e8f0);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
   padding: 0.875rem 1rem;
   z-index: 1000;
   display: flex;
@@ -25,15 +23,18 @@
 }
 
 .mini-floating-widget.widget-success {
-  border-left: 4px solid var(--success-green, #10b981);
+  border-color: var(--success-green-border);
+  background: color-mix(in srgb, var(--bg-card) 92%, var(--success-green) 8%);
 }
 
 .mini-floating-widget.widget-partial {
-  border-left: 4px solid var(--warning-amber, #f59e0b);
+  border-color: var(--warning-amber-border);
+  background: color-mix(in srgb, var(--bg-card) 92%, var(--warning-amber) 8%);
 }
 
 .mini-floating-widget.widget-failed {
-  border-left: 4px solid var(--danger-red, #ef4444);
+  border-color: var(--danger-red-border);
+  background: color-mix(in srgb, var(--bg-card) 92%, var(--danger-red) 8%);
 }
 
 .widget-header {

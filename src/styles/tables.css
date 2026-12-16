@@ -36,15 +36,15 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
   height: 28px;
   padding: 0 0.625rem;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: 1px solid var(--border-hover);
   white-space: nowrap;
 }
 
@@ -52,26 +52,26 @@
   height: 32px;
   padding: 0 0.625rem;
   font-size: 0.78125rem;
-  color: #0f172a;
-  border-bottom: 1px solid #f1f5f9;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--bg-subtle);
   vertical-align: middle;
 }
 
 .data-table tr {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   transition: background-color 0.08s ease;
 }
 
 .data-table tr:hover {
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 .data-table tr.row-selected {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 
 .data-table tr.row-selected:hover {
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 .data-table tr.row-deselected {
@@ -81,7 +81,7 @@
 
 .data-table tr.row-deselected:hover {
   opacity: 0.92;
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 /* Virtual Spacer Rows */
@@ -110,14 +110,14 @@
 .col-table-name {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #0f172a;
+  color: var(--text-primary);
   font-weight: 500;
   cursor: pointer;
 }
 
 .data-table tr.row-selected .col-table-name {
   font-weight: 600;
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .col-last-id {
@@ -157,7 +157,7 @@
   gap: 0.3125rem;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -166,7 +166,7 @@
 }
 
 .check-label-header:hover {
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .sync-mode-checks {
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 0.3125rem;
   font-size: 0.75rem;
-  color: #0f172a;
+  color: var(--text-primary);
   font-weight: 500;
   cursor: pointer;
   user-select: none;
@@ -189,13 +189,13 @@
 }
 
 .check-label:hover {
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .check-label.disabled {
   cursor: not-allowed;
   opacity: 0.7;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* Badges & Pills in Table */
@@ -203,31 +203,31 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background-color: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hover);
   border-radius: 3px;
   padding: 1px 6px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  color: #334155;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .last-id-pill strong {
-  color: #b45309;
+  color: var(--text-warning);
   font-weight: 600;
 }
 
 .last-time-text {
   font-size: 0.6875rem;
-  color: #475569;
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
 
 .text-dim-sync {
   font-size: 0.6875rem;
-  color: #94a3b8;
+  color: var(--text-disabled);
   font-style: italic;
 }
 
@@ -238,9 +238,9 @@
   gap: 3px;
   padding: 3px 8px;
   border-radius: var(--radius-sm, 4px);
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #334155;
+  border: 1px solid var(--border-hover);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
   font-size: 0.6875rem;
   font-weight: 600;
   cursor: pointer;
@@ -265,7 +265,7 @@
 }
 
 .btn-quick-sync svg {
-  color: #d97706;
+  color: var(--warning-amber);
   transition: color 0.15s ease;
 }
 
@@ -279,9 +279,9 @@ input[type="checkbox"] {
   -webkit-appearance: none;
   width: 14px;
   height: 14px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--text-disabled);
   border-radius: 3px;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -295,7 +295,7 @@ input[type="checkbox"] {
 
 input[type="checkbox"]:hover {
   border-color: var(--primary-green);
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 input[type="checkbox"]:checked {
@@ -324,13 +324,13 @@ input[type="checkbox"]:focus-visible {
 input[type="checkbox"]:disabled {
   cursor: not-allowed;
   opacity: 0.65;
-  background-color: #cbd5e1;
-  border-color: #94a3b8;
+  background-color: var(--border-hover);
+  border-color: var(--text-disabled);
 }
 
 input[type="checkbox"]:disabled:checked {
-  background-color: #94a3b8;
-  border-color: #94a3b8;
+  background-color: var(--text-disabled);
+  border-color: var(--text-disabled);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E");
 }
 
@@ -340,8 +340,8 @@ input[type="checkbox"]:disabled:checked {
   align-items: center;
   height: 24px;
   padding: 0 0.75rem;
-  background-color: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--border-color);
   font-size: 0.6875rem;
   color: var(--text-muted);
   flex-shrink: 0;
@@ -352,4 +352,16 @@ input[type="checkbox"]:disabled:checked {
   padding: 2rem 1rem !important;
   color: var(--text-muted);
   font-size: 0.8125rem;
+}
+
+@media (max-width: 768px) {
+  .table-scroll-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem 0.625rem;
+  }
 }

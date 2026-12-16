@@ -36,7 +36,7 @@
 .main-title {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -54,5 +54,16 @@
   display: flex;
   align-items: center;
   gap: 0.375rem;
+}
+
+@media (max-width: 640px) {
+  .main-panel {
+    padding: 0.75rem;
+  }
+
+  .main-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 }
 

@@ -54,8 +54,8 @@ defineProps({
 }
 
 .badge-info {
-  background-color: #eff6ff;
-  color: #3b82f6;
+  background-color: var(--info-blue-bg, #eff6ff);
+  color: var(--info-blue, #3b82f6);
 }
 
 .badge-neutral {

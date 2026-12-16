@@ -49,13 +49,13 @@
 }
 
 .table-queue-tab:hover {
-  background: #f1f5f9;
-  color: var(--text-primary, #0f172a);
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
 }
 
 .table-queue-tab.active {
-  background: #0b1120;
-  color: #f8fafc;
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar-primary);
   font-weight: 600;
 }
 
@@ -88,29 +88,29 @@
 }
 
 .table-queue-row:hover {
-  background-color: var(--bg-card-hover, #f1f5f9);
-  border-color: #cbd5e1;
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-hover);
 }
 
 .table-queue-row.is-selected {
-  background-color: var(--primary-green-light, #e8f5ee);
-  border-color: var(--primary-green, #0e7548);
+  background-color: var(--primary-green-light);
+  border-color: var(--primary-green);
   box-shadow: 0 0 0 1px rgba(var(--primary-green-rgb, 14, 117, 72), 0.2);
 }
 
 .table-queue-row.is-failed {
-  background-color: #fffafa;
-  border-color: #fecaca;
+  background-color: var(--danger-red-bg);
+  border-color: var(--danger-red-border);
 }
 
 .table-queue-row.is-failed:hover {
-  background-color: #fef2f2;
-  border-color: #fca5a5;
+  background-color: var(--danger-red-bg);
+  border-color: var(--danger-red);
 }
 
 .table-queue-row.is-running {
-  background-color: #f4fbf7;
-  border-color: #a7f3d0;
+  background-color: var(--success-green-bg);
+  border-color: var(--success-green-border);
 }
 
 .table-queue-name-wrap {

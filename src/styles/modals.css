@@ -52,7 +52,7 @@
 
 .modal-footer {
   padding: 1rem 1.5rem;
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
   border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: flex-end;

@@ -22,12 +22,42 @@
   font-size: 0.6875rem;
   font-family: var(--font-mono);
   font-weight: 500;
-  color: #64748b;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
   padding: 1px 6px;
   border-radius: 4px;
 }
+
+.history-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.history-header-icon {
+  color: var(--primary-green);
+}
+
+.col-status { width: 130px; }
+.col-tables { width: 90px; }
+.col-rows { width: 130px; }
+.col-duration { width: 100px; }
+.col-datetime { width: 170px; }
+.col-detail { width: 80px; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+.history-cell-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-cell-strong { font-weight: 600; }
+.history-cell-muted { color: var(--text-secondary); }
+.history-cell-time { font-size: 0.71875rem; color: var(--text-muted); }
 
 .history-table-card {
   background-color: var(--bg-card);
@@ -58,7 +88,7 @@
 }
 
 .history-row:hover {
-  background-color: #f1f5f9 !important;
+  background-color: var(--bg-card-hover) !important;
 }
 
 .history-row.row-active {
@@ -72,9 +102,9 @@
   padding: 2px 7px;
   font-size: 0.6875rem;
   border-radius: var(--radius-sm);
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
+  border: 1px solid var(--border-hover);
+  background: var(--bg-card);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
