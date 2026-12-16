@@ -94,6 +94,7 @@ import { useTables } from './composables/useTables.js';
 import { useSync } from './composables/useSync.js';
 import { useHistory } from './composables/useHistory.js';
 import { getAllTableStates } from './services/syncStateStore.js';
+import { initTheme } from './composables/useTheme.js';
 
 // Initialize composables (SoC & SRP)
 const {
@@ -221,6 +222,7 @@ async function onRerunSync(historyItem) {
 }
 
 onMounted(async () => {
+  initTheme();
   initProfiles();
   initHistory();
   if (activeProfile.value) {

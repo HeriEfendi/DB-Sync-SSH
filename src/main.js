@@ -1,6 +1,9 @@
 import { createApp } from 'vue';
 import './styles/main.css';
 import App from './App.vue';
+import { initTheme } from './composables/useTheme.js';
+
+initTheme();
 
 // Auto-hide scrollbar: only reveal thumb while scrolling, hide 2x faster when idle
 if (typeof window !== 'undefined') {
