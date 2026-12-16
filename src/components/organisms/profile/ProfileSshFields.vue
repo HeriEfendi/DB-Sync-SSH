@@ -6,18 +6,20 @@
     </div>
     <div class="form-grid">
       <div class="form-group">
-        <label class="form-label">SSH Host *</label>
+        <label for="ssh-host" class="form-label">SSH Host *</label>
         <input
+          id="ssh-host"
           v-model="ssh.host"
           type="text"
           class="form-input"
-          placeholder="123.45.67.89 or example.com"
+          placeholder="123.45.67.89 atau example.com"
           required
         />
       </div>
       <div class="form-group">
-        <label class="form-label">SSH Port *</label>
+        <label for="ssh-port" class="form-label">SSH Port *</label>
         <input
+          id="ssh-port"
           v-model.number="ssh.port"
           type="number"
           class="form-input"
@@ -26,18 +28,19 @@
         />
       </div>
       <div class="form-group">
-        <label class="form-label">SSH Username *</label>
+        <label for="ssh-username" class="form-label">SSH Username *</label>
         <input
+          id="ssh-username"
           v-model="ssh.username"
           type="text"
           class="form-input"
-          placeholder="ubuntu, root, etc."
+          placeholder="ubuntu, root, dll."
           required
         />
       </div>
       <div class="form-group">
-        <label class="form-label">Auth Method *</label>
-        <select v-model="ssh.auth_method" class="form-select">
+        <label for="ssh-auth-method" class="form-label">Metode Autentikasi *</label>
+        <select id="ssh-auth-method" v-model="ssh.auth_method" class="form-select">
           <option
             v-for="method in SSH_AUTH_METHODS"
             :key="method.value"
@@ -53,9 +56,10 @@
         v-if="ssh.auth_method === 'key_no_pass' || ssh.auth_method === 'key_with_passphrase'"
         class="form-group full-width"
       >
-        <label class="form-label">Private Key Path *</label>
+        <label for="ssh-key-path" class="form-label">Path Private Key *</label>
         <div class="input-browse-group">
           <input
+            id="ssh-key-path"
             v-model="ssh.private_key_path"
             type="text"
             class="form-input"
@@ -72,8 +76,9 @@
         v-if="ssh.auth_method === 'key_with_passphrase'"
         class="form-group full-width"
       >
-        <label class="form-label">Key Passphrase</label>
+        <label for="ssh-passphrase" class="form-label">Passphrase Key</label>
         <input
+          id="ssh-passphrase"
           v-model="ssh.passphrase"
           type="password"
           class="form-input"
@@ -86,8 +91,9 @@
         v-if="ssh.auth_method === 'password'"
         class="form-group full-width"
       >
-        <label class="form-label">SSH Password *</label>
+        <label for="ssh-password" class="form-label">Password SSH *</label>
         <input
+          id="ssh-password"
           v-model="ssh.password"
           type="password"
           class="form-input"

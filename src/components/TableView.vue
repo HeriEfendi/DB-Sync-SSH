@@ -10,10 +10,12 @@
         </div>
       </div>
       <div class="header-actions">
+        <ThemeToggleButton />
         <button
           type="button"
           class="btn-icon"
-          title="Edit Connection Profile"
+          title="Edit Profil Koneksi"
+          aria-label="Edit Profil Koneksi"
           @click="$emit('edit-profile')"
         >
           <Settings :size="15" />
@@ -104,6 +106,7 @@ import { buildTableSyncOptions, buildQuickSyncOptions } from '../utils/syncPaylo
 import TableToolbar from './organisms/table/TableToolbar.vue';
 import TableDataGrid from './organisms/table/TableDataGrid.vue';
 import TableDiffModal from './TableDiffModal.vue';
+import ThemeToggleButton from './atoms/ThemeToggleButton.vue';
 
 const props = defineProps({
   profile: { type: Object, required: true },

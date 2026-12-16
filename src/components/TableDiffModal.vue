@@ -1,16 +1,21 @@
 <template>
   <div class="modal-overlay" @click.self="$emit('close')">
-    <div class="diff-modal-content">
+    <div
+      class="diff-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="diff-modal-title"
+    >
       <!-- Modal Header -->
       <div class="diff-modal-header">
         <div class="header-left">
           <GitCompare :size="16" class="header-icon" />
           <div>
-            <h2 class="diff-title">Diff Inspector (Perbandingan Baris Tabel)</h2>
+            <h2 id="diff-modal-title" class="diff-title">Diff Inspector (Perbandingan Baris Tabel)</h2>
             <p class="diff-subtitle">{{ profileName }} • Remote vs MySQL Lokal</p>
           </div>
         </div>
-        <button type="button" class="btn-close" title="Tutup (Esc)" @click="$emit('close')">
+        <button type="button" class="btn-close" title="Tutup (Esc)" aria-label="Tutup dialog" @click="$emit('close')">
           ✕
         </button>
       </div>

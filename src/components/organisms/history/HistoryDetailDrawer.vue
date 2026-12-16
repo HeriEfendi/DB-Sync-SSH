@@ -1,11 +1,16 @@
 <template>
   <div v-if="item" class="drawer-backdrop" @click.self="$emit('close')">
-    <div class="drawer-panel">
+    <div
+      class="drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="history-drawer-title"
+    >
       <!-- Drawer Header -->
       <div class="drawer-header">
         <div class="drawer-title-group">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <h3 class="drawer-title">Detail Riwayat Sync</h3>
+          <div class="drawer-title-row">
+            <h3 id="history-drawer-title" class="drawer-title">Detail Riwayat Sync</h3>
             <span
               class="status-badge"
               :class="{
@@ -21,7 +26,7 @@
           </div>
           <span class="drawer-subtitle">{{ item.profile_name }} • {{ item.timestamp }}</span>
         </div>
-        <button type="button" class="drawer-close-btn" title="Tutup (Esc)" @click="$emit('close')">
+        <button type="button" class="drawer-close-btn" title="Tutup (Esc)" aria-label="Tutup panel" @click="$emit('close')">
           ✕
         </button>
       </div>
@@ -32,7 +37,7 @@
         <div class="drawer-stats-grid">
           <div class="stat-box">
             <span class="stat-label">Mode Sinkronisasi</span>
-            <strong class="stat-val" style="text-transform: capitalize;">
+            <strong class="stat-val stat-val-cap">
               {{ item.mode === 'fresh' ? 'Fresh Sync' : 'Sync New & Update' }}
             </strong>
           </div>
@@ -48,7 +53,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-label">Baris Tersalin</span>
-            <strong class="stat-val font-mono" style="color: var(--primary-green); font-weight: 700;">
+            <strong class="stat-val font-mono stat-val-primary">
               {{ formatNumber(item.rows_copied) }}
             </strong>
           </div>
@@ -58,7 +63,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-label">ID Riwayat</span>
-            <strong class="stat-val font-mono" style="font-size: 11px; color: #64748b;">
+            <strong class="stat-val font-mono stat-val-id">
               {{ item.id }}
             </strong>
           </div>
@@ -145,7 +150,7 @@
               >
                 <span class="log-time">{{ log.timestamp }}</span>
                 <span>{{ log.message }}</span>
-                <span v-if="log.details" style="display: block; opacity: 0.8; font-size: 10px;">
+                <span v-if="log.details" class="drawer-log-detail">
                   ↳ {{ log.details }}
                 </span>
               </div>
@@ -176,7 +181,7 @@
 
       <!-- Drawer Footer Action -->
       <div class="drawer-footer">
-        <span style="font-size: 0.6875rem; color: #64748b;">
+        <span class="drawer-footer-note">
           {{ item.failed_tables?.length || item.failures?.length ? 'Terdapat tabel gagal yang bisa diulang' : 'Semua proses tuntas' }}
         </span>
         <button

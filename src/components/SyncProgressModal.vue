@@ -1,10 +1,15 @@
 <template>
   <div class="modal-overlay" @click.self="$emit('minimize')">
-    <div class="modal-content sync-modal-content">
+    <div
+      class="modal-content sync-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sync-modal-title"
+    >
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="modal-title-group">
-          <h2 class="modal-title">
+          <h2 id="sync-modal-title" class="modal-title">
             {{ isFinished ? resultTitle : `Syncing ${profileName}...` }}
           </h2>
           <span v-if="!isFinished" class="modal-badge-running">
@@ -16,6 +21,7 @@
             type="button"
             class="modal-btn-header"
             title="Minimize ke widget mengambang"
+            aria-label="Minimize ke widget mengambang"
             @click="$emit('minimize')"
           >
             <Minus :size="14" />
@@ -25,6 +31,7 @@
             type="button"
             class="modal-btn-header"
             :title="isFinished ? 'Tutup modal' : 'Minimize modal'"
+            :aria-label="isFinished ? 'Tutup modal' : 'Minimize modal'"
             @click="$emit('minimize')"
           >
             <X :size="14" />
@@ -78,11 +85,16 @@
 
         <!-- Failures Accordion -->
         <div v-if="result?.failures?.length > 0" class="failures-summary-container">
-          <div class="failures-header" @click="showFailures = !showFailures">
+          <button
+            type="button"
+            class="failures-header"
+            :aria-expanded="showFailures"
+            @click="showFailures = !showFailures"
+          >
             <AlertTriangle :size="14" class="text-error" />
-            <span>{{ result.failures.length }} Error Kegagalan Terjadi</span>
+            <span>{{ result.failures.length }} Kegagalan</span>
             <span class="failures-toggle-icon">{{ showFailures ? '▲' : '▼' }}</span>
-          </div>
+          </button>
           <div v-if="showFailures" class="failures-list">
             <div
               v-for="(fail, fIdx) in result.failures"

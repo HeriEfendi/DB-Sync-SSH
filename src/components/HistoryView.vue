@@ -2,24 +2,25 @@
   <div class="history-container">
     <header class="main-header">
       <div class="header-title-group">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <History :size="16" style="color: var(--primary-green);" />
-          <h1 class="main-title">Sync History</h1>
+        <div class="history-header-title-row">
+          <History :size="16" class="history-header-icon" />
+          <h1 class="main-title">Riwayat Sync</h1>
           <span v-if="historyList.length > 0" class="history-count-badge">
-            {{ historyList.length }} runs
+            {{ historyList.length }} sesi
           </span>
         </div>
       </div>
       <div class="header-actions">
+        <ThemeToggleButton />
         <button
           v-if="historyList.length > 0"
           type="button"
           class="btn-secondary"
-          title="Clear all sync history"
+          title="Hapus semua riwayat sync"
           @click="$emit('clear-history')"
         >
           <Trash2 :size="13" />
-          <span>Clear History</span>
+          <span>Bersihkan Riwayat</span>
         </button>
       </div>
     </header>
@@ -29,13 +30,13 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th style="width: 130px;">Status</th>
-              <th>Connection</th>
-              <th style="width: 90px; text-align: right;">Tables</th>
-              <th style="width: 130px; text-align: right;">Rows Copied</th>
-              <th style="width: 100px; text-align: right;">Duration</th>
-              <th style="width: 170px; text-align: right;">Date &amp; Time</th>
-              <th style="width: 80px; text-align: center;">Detail</th>
+              <th class="col-status">Status</th>
+              <th>Koneksi</th>
+              <th class="col-tables text-right">Tabel</th>
+              <th class="col-rows text-right">Baris Tersalin</th>
+              <th class="col-duration text-right">Durasi</th>
+              <th class="col-datetime text-right">Tanggal &amp; Waktu</th>
+              <th class="col-detail text-center">Detail</th>
             </tr>
           </thead>
           <tbody>
@@ -69,19 +70,19 @@
                   <span class="history-profile-name">{{ item.profile_name }}</span>
                 </div>
               </td>
-              <td style="text-align: right; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums;">
+              <td class="history-cell-num">
                 {{ item.tables_count }}
               </td>
-              <td style="text-align: right; font-family: var(--font-mono); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;">
+              <td class="history-cell-num history-cell-strong">
                 {{ formatNumber(item.rows_copied) }}
               </td>
-              <td style="text-align: right; font-family: var(--font-mono); font-size: 12px; color: #475569;">
+              <td class="history-cell-num history-cell-muted">
                 {{ item.duration_text }}
               </td>
-              <td style="text-align: right; font-family: var(--font-mono); font-size: 11.5px; color: #64748b;">
+              <td class="history-cell-num history-cell-time">
                 {{ item.timestamp }}
               </td>
-              <td style="text-align: center;">
+              <td class="text-center">
                 <button
                   type="button"
                   class="btn-detail-link"
@@ -115,6 +116,7 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
+import ThemeToggleButton from './atoms/ThemeToggleButton.vue';
 import {
   History,
   Trash2,

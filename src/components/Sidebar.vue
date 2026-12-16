@@ -3,10 +3,15 @@
     <!-- Drag / Toggle handle on the RIGHT edge -->
     <div
       class="sidebar-resize-handle"
+      role="button"
+      tabindex="0"
+      aria-label="Toggle sidebar"
       title="Seret ke kiri untuk menyembunyikan, klik untuk toggle"
       @mousedown.prevent="startDrag"
       @touchstart.prevent="startDragTouch"
       @click="onHandleClick"
+      @keydown.enter.prevent="onHandleClick"
+      @keydown.space.prevent="onHandleClick"
     >
       <ChevronLeft :size="13" class="handle-chevron" :class="{ rotated: collapsed }" />
     </div>
@@ -24,10 +29,12 @@
 
         <div class="sidebar-section">
           <div class="sidebar-section-header">
-            <span class="sidebar-section-title">Connections</span>
+            <span class="sidebar-section-title">Koneksi</span>
             <button
+              type="button"
               class="sidebar-btn-add"
-              title="Add New Connection Profile"
+              title="Tambah Profil Koneksi"
+              aria-label="Tambah Profil Koneksi"
               @click="$emit('create-profile')"
             >
               <Plus :size="13" />
@@ -40,7 +47,11 @@
               :key="profile.id"
               class="connection-item"
               :class="{ active: currentView === 'tables' && activeProfileId === profile.id }"
+              role="button"
+              tabindex="0"
               @click="$emit('select-profile', profile.id)"
+              @keydown.enter.prevent="$emit('select-profile', profile.id)"
+              @keydown.space.prevent="$emit('select-profile', profile.id)"
               @contextmenu.prevent="openContextMenu($event, profile)"
             >
               <div class="connection-item-main">
@@ -54,7 +65,8 @@
               <button
                 type="button"
                 class="connection-menu-btn"
-                title="Options"
+                title="Opsi"
+                aria-label="Opsi koneksi"
                 @click.stop="openContextMenu($event, profile)"
               >
                 <MoreVertical :size="12" />
@@ -66,12 +78,13 @@
 
       <div class="sidebar-footer">
         <button
+          type="button"
           class="sidebar-nav-btn"
           :class="{ active: currentView === 'history' }"
           @click="$emit('open-history')"
         >
           <History :size="16" />
-          <span>Sync History</span>
+          <span>Riwayat Sync</span>
         </button>
       </div>
     </template>
@@ -79,21 +92,25 @@
     <!-- Collapsed icon-only view -->
     <template v-else>
       <div class="sidebar-collapsed-icons">
-        <img class="sidebar-brand-icon" src="/favicon.svg" alt="" style="width:22px;height:22px;opacity:0.7;" />
-        <div
+        <img class="sidebar-brand-icon sidebar-brand-icon-sm" src="/favicon.svg" alt="" />
+        <button
           v-for="profile in profiles"
           :key="profile.id"
+          type="button"
           class="collapsed-profile-dot"
           :class="{ active: currentView === 'tables' && activeProfileId === profile.id }"
           :title="profile.name"
+          :aria-label="profile.name"
           @click="$emit('select-profile', profile.id)"
         >
           <Database :size="14" />
-        </div>
+        </button>
         <button
+          type="button"
           class="collapsed-history-btn"
           :class="{ active: currentView === 'history' }"
-          title="Sync History"
+          title="Riwayat Sync"
+          aria-label="Riwayat Sync"
           @click="$emit('open-history')"
         >
           <History :size="14" />

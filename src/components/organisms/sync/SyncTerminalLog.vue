@@ -105,7 +105,15 @@
           class="terminal-log-row"
           :class="`log-${log.type || 'info'}`"
         >
-          <div class="log-main-line" @click="toggleLog(log, idx)">
+          <div
+            class="log-main-line"
+            :role="log.details ? 'button' : undefined"
+            :tabindex="log.details ? 0 : undefined"
+            :aria-expanded="log.details ? isLogExpanded(log, idx) : undefined"
+            @click="toggleLog(log, idx)"
+            @keydown.enter.prevent="log.details && toggleLog(log, idx)"
+            @keydown.space.prevent="log.details && toggleLog(log, idx)"
+          >
             <span class="log-time">{{ log.timestamp }}</span>
             <span class="log-text" :class="`log-msg-${log.type || 'info'}`">{{ log.message }}</span>
             <span v-if="log.details" class="log-details-toggle">

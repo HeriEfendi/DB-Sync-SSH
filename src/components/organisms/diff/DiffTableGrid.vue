@@ -4,10 +4,10 @@
       <thead>
         <tr>
           <th>Nama Tabel</th>
-          <th style="text-align: right; width: 110px;">Remote Rows</th>
-          <th style="text-align: right; width: 110px;">Lokal Rows</th>
-          <th style="text-align: right; width: 100px;">Selisih</th>
-          <th style="text-align: center; width: 130px;">Status</th>
+          <th class="col-diff-th-num">Remote Rows</th>
+          <th class="col-diff-th-num">Lokal Rows</th>
+          <th class="col-diff-th-diff">Selisih</th>
+          <th class="col-diff-th-status">Status</th>
         </tr>
       </thead>
       <tbody>
@@ -34,7 +34,7 @@
             </span>
             <span v-else class="diff-zero">-</span>
           </td>
-          <td style="text-align: center;">
+          <td class="col-diff-status">
             <span
               class="diff-badge"
               :class="{

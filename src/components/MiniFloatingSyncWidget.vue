@@ -36,6 +36,7 @@
           type="button"
           class="widget-btn-icon"
           title="Buka tampilan log penuh"
+          aria-label="Buka tampilan log penuh"
           @click="$emit('expand')"
         >
           <Maximize2 :size="13" />
@@ -45,6 +46,7 @@
           type="button"
           class="widget-btn-icon widget-btn-stop"
           :title="isCancelling ? 'Membatalkan...' : 'Hentikan proses sync'"
+          :aria-label="isCancelling ? 'Membatalkan...' : 'Hentikan proses sync'"
           :disabled="isCancelling"
           @click="$emit('stop-sync')"
         >
@@ -55,6 +57,7 @@
           type="button"
           class="widget-btn-icon"
           title="Tutup notifikasi ini sekarang"
+          aria-label="Tutup notifikasi ini sekarang"
           @click="$emit('dismiss')"
         >
           <X :size="13" />

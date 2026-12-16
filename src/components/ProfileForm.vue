@@ -1,11 +1,11 @@
 <template>
   <div class="form-card-container">
     <header class="form-header">
-      <button class="back-btn" title="Kembali" @click="$emit('cancel')">
+      <button type="button" class="back-btn" title="Kembali" aria-label="Kembali" @click="$emit('cancel')">
         <ArrowLeft :size="14" />
       </button>
       <h1 class="main-title">
-        {{ isEditing ? 'Edit Connection Profile' : 'New Connection Profile' }}
+        {{ isEditing ? 'Edit Profil Koneksi' : 'Profil Koneksi Baru' }}
       </h1>
     </header>
 
@@ -19,18 +19,19 @@
         </div>
         <div class="form-grid">
           <div class="form-group">
-            <label class="form-label">Profile Name *</label>
+            <label for="profile-name" class="form-label">Nama Profil *</label>
             <input
+              id="profile-name"
               v-model="form.name"
               type="text"
               class="form-input"
-              placeholder="e.g. OLSHOP ERP Staging"
+              placeholder="mis. OLSHOP ERP Staging"
               required
             />
           </div>
           <div class="form-group">
-            <label class="form-label">Database Type *</label>
-            <select v-model="form.db_type" class="form-select">
+            <label for="profile-db-type" class="form-label">Tipe Database *</label>
+            <select id="profile-db-type" v-model="form.db_type" class="form-select">
               <option value="MySQL / MariaDB">MySQL / MariaDB</option>
             </select>
           </div>
