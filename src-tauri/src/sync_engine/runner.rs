@@ -40,13 +40,13 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     emit_log(
         &app,
         "info",
-        "🚀 Memulai inisialisasi sinkronisasi DB over SSH...",
+        "Memulai inisialisasi sinkronisasi DB over SSH...",
     );
 
     emit_log(
         &app,
         "info",
-        "🔎 Memeriksa MySQL/MariaDB client lokal yang diperlukan untuk import...",
+        "Memeriksa MySQL/MariaDB client lokal yang diperlukan untuk import...",
     );
     if !local_db_config.use_docker {
         if let Err(error) =
@@ -70,11 +70,11 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     emit_log(
         &app,
         "success",
-        "✅ MySQL/MariaDB client yang diperlukan tersedia.",
+        "MySQL/MariaDB client yang diperlukan tersedia.",
     );
 
     // 1. Ensure local database exists
-    emit_log(&app, "info", "🗄️ Memastikan database MySQL lokal siap...");
+    emit_log(&app, "info", "Memastikan database MySQL lokal siap...");
     if let Err(e) = ensure_local_database_exists(&local_db_config).await {
         emit_log(
             &app,
@@ -88,7 +88,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     emit_log(
         &app,
         "info",
-        format!("🔌 Menghubungkan SSH tunnel ke {}...", ssh_config.host),
+        format!("Menghubungkan SSH tunnel ke {}...", ssh_config.host),
     );
     let tunnel = match start_ssh_tunnel(&ssh_config, &remote_db_config) {
         Ok(t) => t,
@@ -108,7 +108,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         remote_db_config.database
     );
 
-    emit_log(&app, "info", "🔗 Tunnel SSH siap; menghubungkan ke MySQL remote...");
+    emit_log(&app, "info", "Tunnel SSH siap; menghubungkan ke MySQL remote...");
     let remote_pool = match MySqlPoolOptions::new()
         .max_connections(6)
         .acquire_timeout(std::time::Duration::from_secs(15))
@@ -127,7 +127,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     };
 
     let local_connection_string = build_local_connection_string(&local_db_config);
-    emit_log(&app, "info", "📋 Membaca metadata skema database lokal...");
+    emit_log(&app, "info", "Membaca metadata skema database lokal...");
     let local_schema_pool = MySqlPoolOptions::new()
         .max_connections(2)
         .acquire_timeout(std::time::Duration::from_secs(8))
@@ -171,10 +171,10 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     }
     let existing_local_tables = Arc::new(existing_local_tables);
     let local_schema_signatures = Arc::new(local_schema_signatures);
-    emit_log(&app, "success", "✅ Metadata skema lokal selesai dibaca.");
+    emit_log(&app, "success", "Metadata skema lokal selesai dibaca.");
 
     // 2. Batch query remote schema metadata: PKs, updated_at columns, and full schema signatures
-    emit_log(&app, "info", "📋 Membaca metadata skema database remote...");
+    emit_log(&app, "info", "Membaca metadata skema database remote...");
     let remote_columns_query = "
         SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, COLUMN_TYPE, IS_NULLABLE, COLUMN_KEY
         FROM information_schema.COLUMNS 
@@ -228,7 +228,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
     let pk_map = Arc::new(pk_map);
     let tables_with_updated_at = Arc::new(tables_with_updated_at);
     let remote_schema_signatures = Arc::new(remote_schema_signatures);
-    emit_log(&app, "success", "✅ Metadata remote selesai; menyiapkan daftar tabel...");
+    emit_log(&app, "success", "Metadata remote selesai; menyiapkan daftar tabel...");
 
     let (sync_timestamp, sync_timestamp_epoch_ms): (String, i64) = sqlx::query_as(
         "SELECT DATE_FORMAT(CURRENT_TIMESTAMP(6), '%Y-%m-%d %H:%i:%s.%f'), CAST(UNIX_TIMESTAMP(CURRENT_TIMESTAMP(6)) * 1000 AS SIGNED)",
@@ -248,7 +248,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
             emit_log(
                 &app,
                 "info",
-                "🔍 Memeriksa perubahan incremental pada tabel-tabel terpilih...",
+                "Memeriksa perubahan incremental pada tabel-tabel terpilih...",
             );
             struct WatermarkCandidate {
                 table_name: String,
@@ -355,7 +355,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                         &app,
                         "info",
                         format!(
-                            "⚡ [Batch Fast-Check] {} dari {} tabel incremental tidak memiliki perubahan data baru (di-skip instan).",
+                            "[Batch Fast-Check] {} dari {} tabel incremental tidak memiliki perubahan data baru (di-skip instan).",
                             pre_skipped_set.len(),
                             total_candidates
                         ),
@@ -364,7 +364,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
             }
         }
     }
-    emit_log(&app, "success", "✅ Pemeriksaan awal tabel selesai; menyiapkan worker sinkronisasi...");
+    emit_log(&app, "success", "Pemeriksaan awal tabel selesai; menyiapkan worker sinkronisasi...");
     let pre_skipped_tables = Arc::new(pre_skipped_set);
 
     let pipeline_concurrency = sync_options
@@ -377,7 +377,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         &app,
         "info",
         format!(
-            "🚀 Memulai Pipeline Sync ({} tabel, {} Concurrent Download & Local Import Workers, Mode: {})...",
+            "Memulai Pipeline Sync ({} tabel, {} Concurrent Download & Local Import Workers, Mode: {})...",
             total_tables,
             pipeline_concurrency,
             if is_fresh { "Fresh Sync" } else { "Sync New & Update" }
@@ -575,7 +575,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                             &app_c,
                             "info",
                             format!(
-                                "[Tabel '{}'] ℹ️ Tabel baru terdeteksi di server (belum ada di lokal). Mengalihkan ke Fresh Sync...",
+                                "[Tabel '{}'] Tabel baru terdeteksi di server (belum ada di lokal). Mengalihkan ke Fresh Sync...",
                                 table_name
                             ),
                         );
@@ -604,7 +604,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                             let payload = LogPayload {
                                 r#type: "warning".to_string(),
                                 message: format!(
-                                    "[Tabel '{}'] ⚠️ Terdeteksi perubahan struktur tabel di server (skema lokal tidak selaras). Otomatis dialihkan ke FRESH SYNC untuk menyelaraskan struktur & data!",
+                                    "[Tabel '{}'] Terdeteksi perubahan struktur tabel di server (skema lokal tidak selaras). Otomatis dialihkan ke FRESH SYNC untuk menyelaraskan struktur & data!",
                                     table_name
                                 ),
                                 timestamp: chrono::Local::now().format("%H:%M:%S").to_string(),
@@ -624,7 +624,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                         &app_c,
                         "info",
                         format!(
-                            "[{}/{}] 🏗️ [Worker {}] Mengambil DDL tabel '{}'...",
+                            "[{}/{}] [Worker {}] Mengambil DDL tabel '{}'...",
                             idx + 1,
                             total_tables_c,
                             worker_id + 1,
@@ -935,7 +935,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                         &app_c,
                         "info",
                         format!(
-                            "[{}/{}] ⚡ [Worker {}] {}",
+                            "[{}/{}] [Worker {}] {}",
                             idx + 1,
                             total_tables_c,
                             worker_id + 1,
@@ -985,7 +985,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
                                     &app_c,
                                     "info",
                                     format!(
-                                        "[Tabel '{}'] 📦 Data dikirim (~{} baris)...",
+                                        "[Tabel '{}'] Data dikirim (~{} baris)...",
                                         table_name,
                                         format_number(rows_streamed)
                                     ),
@@ -1273,10 +1273,10 @@ pub async fn run_sync_task<R: tauri::Runtime>(
             status: Some(tauri::window::ProgressBarStatus::None),
         });
         let finish_title = match status {
-            "success" => "[✓ Selesai] DB Sync Engine SSH",
-            "partial" => "[⚠ Sebagian Selesai] DB Sync Engine SSH",
-            "cancelled" => "[Dibatalkan] DB Sync Engine SSH",
-            _ => "[✕ Gagal] DB Sync Engine SSH",
+            "success" => "Selesai - DB Sync Engine SSH",
+            "partial" => "Sebagian Selesai - DB Sync Engine SSH",
+            "cancelled" => "Dibatalkan - DB Sync Engine SSH",
+            _ => "Gagal - DB Sync Engine SSH",
         };
         let _ = win.set_title(finish_title);
     }
@@ -1284,7 +1284,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         "success" => (
             "success",
             format!(
-                "🎉 Sinkronisasi berhasil: {} tabel diproses, total {} row dikirim dalam {:.1} detik.",
+                "Sinkronisasi berhasil: {} tabel diproses, total {} row dikirim dalam {:.1} detik.",
                 completed_table_count,
                 format_number(total_rows_all_tables),
                 duration.as_secs_f64()
@@ -1293,7 +1293,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         "partial" => (
             "warning",
             format!(
-                "⚠️ Sinkronisasi selesai sebagian: {} dari {} tabel diproses; {} masalah ditemukan dalam {:.1} detik.",
+                "Sinkronisasi selesai sebagian: {} dari {} tabel diproses; {} masalah ditemukan dalam {:.1} detik.",
                 completed_table_count,
                 total_tables,
                 failure_count,
@@ -1303,7 +1303,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         "cancelled" => (
             "warning",
             format!(
-                "⏹ Sinkronisasi dibatalkan: {} dari {} tabel diproses, {} row dikirim ({:.1}s).",
+                "Sinkronisasi dibatalkan: {} dari {} tabel diproses, {} row dikirim ({:.1}s).",
                 completed_table_count,
                 total_tables,
                 format_number(total_rows_all_tables),
@@ -1313,7 +1313,7 @@ pub async fn run_sync_task<R: tauri::Runtime>(
         _ => (
             "error",
             format!(
-                "❌ Sinkronisasi gagal sebelum semua tabel selesai: {} dari {} tabel diproses; {} masalah ditemukan ({:.1}s).",
+                "Sinkronisasi gagal sebelum semua tabel selesai: {} dari {} tabel diproses; {} masalah ditemukan ({:.1}s).",
                 completed_table_count,
                 total_tables,
                 failure_count,

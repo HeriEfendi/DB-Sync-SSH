@@ -27,7 +27,7 @@
 .terminal-tab {
   background: transparent;
   border: 1px solid transparent;
-  color: #64748b;
+  color: var(--text-muted, #64748b);
   font-size: 0.71875rem;
   font-weight: 500;
   padding: 3px 8px;
@@ -40,8 +40,8 @@
 }
 
 .terminal-tab:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-card-hover, #f1f5f9);
+  color: var(--text-primary, #0f172a);
 }
 
 .terminal-tab.active {
@@ -84,15 +84,15 @@
   width: 100%;
   padding: 3px 18px 3px 22px;
   font-size: 0.71875rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color, #cbd5e1);
   border-radius: var(--radius-sm, 4px);
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #0f172a);
   outline: none;
 }
 
 .terminal-search-input:focus {
-  border-color: var(--primary-green);
+  border-color: var(--border-focus, var(--primary-green));
 }
 
 .terminal-search-clear {
@@ -115,9 +115,9 @@
   padding: 3px 8px;
   font-size: 0.71875rem;
   font-weight: 500;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-card, #ffffff);
+  color: var(--text-secondary, #475569);
   border-radius: var(--radius-sm, 4px);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -127,9 +127,9 @@
 
 .terminal-action-btn:hover,
 .terminal-btn-action:hover {
-  background: #f8fafc;
-  color: #0f172a;
-  border-color: #94a3b8;
+  background: var(--bg-card-hover, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  border-color: var(--border-hover, #94a3b8);
 }
 
 /* Terminal Console */
@@ -200,6 +200,16 @@
   font-size: 11px;
   flex-shrink: 0;
 }
+
+.log-status-icon {
+  flex: 0 0 14px;
+  align-self: center;
+}
+
+.log-info .log-status-icon { color: #93c5fd; }
+.log-success .log-status-icon { color: #86efac; }
+.log-warning .log-status-icon { color: #fde047; }
+.log-error .log-status-icon { color: #fca5a5; }
 
 .log-text {
   flex: 1;

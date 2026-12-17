@@ -115,6 +115,12 @@
             @keydown.space.prevent="log.details && toggleLog(log, idx)"
           >
             <span class="log-time">{{ log.timestamp }}</span>
+            <component
+              :is="LOG_STATUS_ICONS[log.type || 'info'] || Info"
+              :size="14"
+              class="log-status-icon"
+              aria-hidden="true"
+            />
             <span class="log-text" :class="`log-msg-${log.type || 'info'}`">{{ log.message }}</span>
             <span v-if="log.details" class="log-details-toggle">
               {{ isLogExpanded(log, idx) ? '▲ Tutup' : '▼ Detail' }}
@@ -152,7 +158,16 @@
 
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue';
-import { Search, Copy, Download, ArrowDown } from 'lucide-vue-next';
+import {
+  Search,
+  Copy,
+  Download,
+  ArrowDown,
+  Info,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+} from 'lucide-vue-next';
 import { extractTableName } from '../../../utils/formatters.js';
 
 const props = defineProps({
@@ -182,6 +197,12 @@ const isAutoScrollEnabled = ref(true);
 
 const expandedLogs = ref(new Set());
 const collapsedLogs = ref(new Set());
+const LOG_STATUS_ICONS = {
+  info: Info,
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  error: XCircle,
+};
 
 const errorCount = computed(() => props.logs.filter((l) => l.type === 'error').length);
 const warningCount = computed(() => props.logs.filter((l) => l.type === 'warning').length);

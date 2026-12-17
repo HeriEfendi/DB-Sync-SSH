@@ -1,7 +1,6 @@
 <template>
   <aside class="table-queue-container">
     <div class="table-queue-toolbar">
-      <span class="table-queue-title">Tabel ({{ tables.length }})</span>
       <div class="table-queue-tabs">
         <button
           v-for="tab in filterTabs"
@@ -154,6 +153,15 @@ const tableItems = computed(() => {
   });
 });
 
+const STATUS_ORDER = {
+  failed: 0,
+  completed: 1,
+  skipped: 2,
+  cancelled: 3,
+  running: 4,
+  pending: 5,
+};
+
 const counts = computed(() => {
   const summary = { all: tableItems.value.length, failed: 0, done: 0 };
   for (const item of tableItems.value) {
@@ -168,15 +176,6 @@ const filterTabs = computed(() => [
   { key: 'failed', label: 'Gagal', count: counts.value.failed },
   { key: 'done', label: 'Selesai', count: counts.value.done },
 ]);
-
-const STATUS_ORDER = {
-  failed: 0,
-  completed: 1,
-  skipped: 2,
-  cancelled: 3,
-  running: 4,
-  pending: 5,
-};
 
 const filteredItems = computed(() => {
   if (activeFilter.value === 'all') {
